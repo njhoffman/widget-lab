@@ -1,6 +1,6 @@
 # Widget Lab task list
 
-Reviewed: 2026-10-31 · Repository release: 0.4.3
+Reviewed: 2026-11-14 · Repository release: 0.4.4
 
 Every task has a stable ID, priority `(p1)` high / `(p2)` normal / `(p3)` low,
 a category `[bug]`, `[feature]`, `[refactor]`, `[docs]`, `[test]`, `[chore]`, or `[perf]`,
@@ -14,6 +14,14 @@ Historical IDs and acceptance criteria come from the [v1.21 catalog](atlas/data/
 Historical P0/P1 map to p1; P2 to p2. Within each section, work approved p1 items first.
 
 ## 1. Repository, workflow, and migration
+
+- [x] **WL-025 — Hand off development to Minerva.** (p1) [docs] [done]
+  User-approved 2026-11-14: deliver repository context to `nicholas@minerva:~/git/widget-lab`, preserve prior handoff, and verify checkout/dependencies without transferring private inputs or credentials.
+  Acceptance/evidence: [handoff](docs/handoffs/latest.md) contains the next-agent prompt, setup and transfer instructions; local `just check` and Minerva migration/16 unit/evidence checks pass. Node.js gap remains WL-026. Release commit/tag delivery is verified and reported at batch close.
+
+- [ ] **WL-026 — Supply Node.js for Minerva syntax checks.** (p2) [chore] [triage]
+  Discovered during WL-025: Node.js is absent from the SSH PATH; Atlas audit reports incomplete with no integrity errors. Existing just 1.59.0 is at `~/.local/bin/just`, outside that PATH.
+  Acceptance: make a supported Node.js runtime available as `node`, include `~/.local/bin` on PATH, and run the complete `just check` successfully on Minerva. Setup instructions and current evidence: [handoff](docs/handoffs/latest.md).
 
 - [x] **WL-024 — Focus comparison sheets on this release and improve zoom clarity.** (p1) [feature] [done]
   Highlight current-release completions, show four highest-priority pending tasks and a count for remaining verification, annotate reliably mapped app regions, and render at higher pixel density.

@@ -4,6 +4,13 @@ Repository changes use Keep a Changelog sections and Semantic Versioning. `VERSI
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-11-14
+
+### Added
+
+- WL-025: Minerva handoff with authoritative reading order, current implementation and evidence, development commands, transfer boundaries, and a ready-to-use next-agent prompt. Preserve the previous 0.4.3 handoff.
+- WL-026: Record Minerva’s missing Node.js syntax-check dependency and the SSH PATH adjustment for its existing just installation.
+
 ## [0.4.3] - 2026-10-31
 
 ### Changed
