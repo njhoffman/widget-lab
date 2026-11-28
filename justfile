@@ -35,9 +35,13 @@ verify:
     "{{ python }}" tools/verify_migration.py
     "{{ python }}" tools/verify_atlas.py
 
+# ~/.shell's test-progress shows the run live and keeps it (~/.local/state/test-progress);
+# without it, the plain runner
+tp := if path_exists(env_var("HOME") / ".shell/scripts/test-progress") == "true" { env_var("HOME") / ".shell/scripts/test-progress run --" } else { "" }
+
 # Run the unit and source-preservation suite without launching a browser.
 test:
-    "{{ python }}" -m unittest discover -s tests -v
+    {{ tp }} "{{ python }}" -m unittest discover -s tests -v
 
 # Run audits, unit tests, and release/task/registered-evidence consistency checks.
 check: verify test
